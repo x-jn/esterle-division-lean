@@ -5,7 +5,9 @@
     "EsterleRegistry.esterle_division",
     "EsterleRegistry.division_avoiding",
     "EsterleRegistry.forward_avoidance",
-    "EsterleRegistry.quantitative_separation"
+    "EsterleRegistry.quantitative_separation",
+    "EsterleRegistry.cantor_division",
+    "EsterleRegistry.vanishing_chain"
   ],
   "permitted_axioms": [
     "propext",

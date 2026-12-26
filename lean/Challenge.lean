@@ -6,7 +6,7 @@ public import Mathlib
 
 public section
 
-/-! Closed polynomial orbits in analytic Banach spaces on the open unit disc.
+/-! Closed polynomial and commutant orbits in analytic Banach spaces on the open unit disc.
 The maps ev encode evaluation. No condition is imposed outside the disc. -/
 
 namespace EsterleRegistry
@@ -80,6 +80,70 @@ theorem quantitative_separation (X : Type*) [NormedAddCommGroup X] [NormedSpace 
     ∃ v : X, (ev a v = 1 ∧ ∀ z ∈ Metric.ball (0:ℂ) 1, ev z v ≠ 0) ∧
       ∀ u ∈ (Submodule.span ℂ (Set.range (fun n : ℕ => (S ^ n) v))).topologicalClosure,
         ev a u = 1 → ‖v - g‖ ≤ 3 * ‖u - g‖ := by
+  sorry
+
+/-- A Cantor antichain of division orbits with simultaneous compact estimates. -/
+theorem cantor_division (X : Type*) [NormedAddCommGroup X] [NormedSpace ℂ X]
+    [CompleteSpace X] [Nontrivial X] (ev : ℂ → X →L[ℂ] ℂ)
+    (hsep : ∀ x : X, (∀ z ∈ Metric.ball (0:ℂ) 1, ev z x = 0) → x = 0)
+    (han : ∀ x : X, AnalyticOnNhd ℂ (fun z => ev z x) (Metric.ball (0:ℂ) 1))
+    (hbd : ∀ K : Set ℂ, IsCompact K → K ⊆ Metric.ball (0:ℂ) 1 →
+      ∃ C : ℝ, ∀ z ∈ K, ∀ x : X, ‖ev z x‖ ≤ C * ‖x‖)
+    (S : X →L[ℂ] X)
+    (hS : ∀ x : X, ∀ z ∈ Metric.ball (0:ℂ) 1, ev z (S x) = z * ev z x)
+    (B : X →L[ℂ] X)
+    (hB : ∀ x : X, ∀ z ∈ Metric.ball (0:ℂ) 1, z * ev z (B x) = ev z x - ev 0 x)
+    (rS : spectralRadius ℂ S = 1) (rB : spectralRadius ℂ B = 1)
+    (A : Submodule ℂ X) (hA : IsClosed (A : Set X))
+    (hT : ∀ T : X →L[ℂ] X, T ∘L S = S ∘L T → ∀ x ∈ A, T x ∈ A)
+    (hu : ∃ u ∈ A, ∀ z ∈ Metric.ball (0:ℂ) 1, ev z u ≠ 0)
+    (K : Set ℂ) (hc : IsCompact K) (hK : K ⊆ Metric.ball (0:ℂ) 1)
+    (L : Set X) (hl : IsCompact L) (hn : (0 : X) ∉ L) (ε : ℝ) (he : 0 < ε) :
+    ∃ (v : (ℕ → Bool) → X) (N : (ℕ → Bool) → Submodule ℂ X), Continuous v ∧
+      (∀ α, (N α : Set X) = closure {x | ∃ T : X →L[ℂ] X, T ∘L S = S ∘L T ∧ T (v α) = x}) ∧
+      (∀ α, (ev 0 (v α) = 1 ∧ ∀ z ∈ Metric.ball (0:ℂ) 1, ev z (v α) ≠ 0) ∧
+        N α < A ∧
+        let M := (Submodule.span ℂ (Set.range (fun n : ℕ => (S ^ n) (v α)))).topologicalClosure
+        M ≤ N α ∧
+        (IsClosed (M : Set X) ∧ M ≠ ⊥ ∧ M ≠ ⊤ ∧
+        (∀ x ∈ M, S x ∈ M) ∧ ∀ a ∈ Metric.ball (0:ℂ) 1, ∀ x ∈ M, ev a x = 0 →
+        ∃ y ∈ M, (∀ z ∈ Metric.ball (0:ℂ) 1, z ≠ a → ev z y = ev z x / (z-a)) ∧
+        ev a y = deriv (fun z => ev z x) a) ∧
+        (IsClosed (N α : Set X) ∧ N α ≠ ⊥ ∧ N α ≠ ⊤ ∧
+        (∀ x ∈ N α, S x ∈ N α) ∧ ∀ a ∈ Metric.ball (0:ℂ) 1, ∀ x ∈ N α, ev a x = 0 →
+        ∃ y ∈ N α, (∀ z ∈ Metric.ball (0:ℂ) 1, z ≠ a → ev z y = ev z x / (z-a)) ∧
+        ev a y = deriv (fun z => ev z x) a) ∧
+        (∀ T : X →L[ℂ] X, T ∘L S = S ∘L T → ∀ x ∈ N α, T x ∈ N α) ∧
+        (∀ b ∈ K, ∀ x ∈ N α, ‖ev b x‖ ≤ ε * ‖x‖) ∧ Disjoint (N α : Set X) L) ∧
+      ∀ α β, α ≠ β → v α ∉ N β := by
+  sorry
+
+/-- A strictly descending hyperinvariant chain with locally vanishing evaluation norms. -/
+theorem vanishing_chain (X : Type*) [NormedAddCommGroup X] [NormedSpace ℂ X]
+    [CompleteSpace X] [Nontrivial X] (ev : ℂ → X →L[ℂ] ℂ)
+    (hsep : ∀ x : X, (∀ z ∈ Metric.ball (0:ℂ) 1, ev z x = 0) → x = 0)
+    (han : ∀ x : X, AnalyticOnNhd ℂ (fun z => ev z x) (Metric.ball (0:ℂ) 1))
+    (hbd : ∀ K : Set ℂ, IsCompact K → K ⊆ Metric.ball (0:ℂ) 1 →
+      ∃ C : ℝ, ∀ z ∈ K, ∀ x : X, ‖ev z x‖ ≤ C * ‖x‖)
+    (S : X →L[ℂ] X)
+    (hS : ∀ x : X, ∀ z ∈ Metric.ball (0:ℂ) 1, ev z (S x) = z * ev z x)
+    (B : X →L[ℂ] X)
+    (hB : ∀ x : X, ∀ z ∈ Metric.ball (0:ℂ) 1, z * ev z (B x) = ev z x - ev 0 x)
+    (rS : spectralRadius ℂ S = 1) (rB : spectralRadius ℂ B = 1)
+    (A : Submodule ℂ X) (hA : IsClosed (A : Set X))
+    (hT : ∀ T : X →L[ℂ] X, T ∘L S = S ∘L T → ∀ x ∈ A, T x ∈ A)
+    (hu : ∃ u ∈ A, ∀ z ∈ Metric.ball (0:ℂ) 1, ev z u ≠ 0) :
+    ∃ (v : ℕ → X) (N : ℕ → Submodule ℂ X),
+      (∀ n, (N n : Set X) = closure {x | ∃ T : X →L[ℂ] X, T ∘L S = S ∘L T ∧ T (v n) = x}) ∧
+      (∀ n, v n ∈ A ∧ (∀ z ∈ Metric.ball (0:ℂ) 1, ev z (v n) ≠ 0) ∧
+        (∀ T : X →L[ℂ] X, T ∘L S = S ∘L T → ∀ x ∈ N n, T x ∈ N n) ∧
+        IsClosed (N n : Set X) ∧ N n ≠ ⊥ ∧ N n ≠ ⊤ ∧
+        (∀ x ∈ N n, S x ∈ N n) ∧ ∀ a ∈ Metric.ball (0:ℂ) 1, ∀ x ∈ N n, ev a x = 0 →
+        ∃ y ∈ N n, (∀ z ∈ Metric.ball (0:ℂ) 1, z ≠ a → ev z y = ev z x / (z-a)) ∧
+        ev a y = deriv (fun z => ev z x) a) ∧
+      N 0 < A ∧ StrictAnti N ∧ (⨅ n, N n) = ⊥ ∧
+      ∀ K : Set ℂ, IsCompact K → K ⊆ Metric.ball (0:ℂ) 1 → ∀ ε : ℝ, 0 < ε →
+        ∀ᶠ n in Filter.atTop, ∀ z ∈ K, ∀ x ∈ N n, ‖ev z x‖ ≤ ε * ‖x‖ := by
   sorry
 
 end EsterleRegistry

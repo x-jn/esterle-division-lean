@@ -14,9 +14,9 @@ namespace Esterle
 /-- A form of Ekeland's variational principle for continuous nonnegative
 functions. At each step take at least half the available decrease among
 moves whose length is covered by the decrease. -/
-private theorem variational_metric {Y : Type*} [MetricSpace Y] [CompleteSpace Y]
+theorem variational_metric {Y : Type*} [MetricSpace Y] [CompleteSpace Y]
     (F : Y → ℝ) (hf : Continuous F) (hp : ∀ y, 0 ≤ F y) (x₀ : Y) :
-    ∃ v : Y, ∀ w : Y, F v ≤ F w + dist w v := by
+    ∃ v : Y, F v + dist v x₀ ≤ F x₀ ∧ ∀ w : Y, F v ≤ F w + dist w v := by
   have step (x : Y) : ∃ y : Y, F y + dist y x ≤ F x ∧
       ∀ w : Y, F w + dist w x ≤ F x → F y + F y ≤ F x + F w := by
     let A := {r : ℝ | ∃ y, F y + dist y x ≤ F x ∧ F y = r}
@@ -58,7 +58,9 @@ private theorem variational_metric {Y : Type*} [MetricSpace Y] [CompleteSpace Y]
     · simpa only [sub_self] using hlim.sub_const (⨅ i, F (u i))
   obtain ⟨v, hv⟩ := cauchySeq_tendsto_of_complete hcu
   have hv' : Tendsto (fun n => F (u n)) atTop (𝓝 (F v)) := (hf.tendsto v).comp hv
-  refine ⟨v, fun w => ?_⟩
+  refine ⟨v, ?_, fun w => ?_⟩
+  · exact le_of_tendsto (hv'.add (hv.dist (tendsto_const_nhds (x := x₀))))
+      (Eventually.of_forall fun n => hdist 0 n (Nat.zero_le n))
   by_contra! h
   have hw : Tendsto (fun n => F w + dist w (u n)) atTop (𝓝 (F w + dist w v)) :=
     (tendsto_const_nhds.dist hv).const_add _
@@ -79,11 +81,29 @@ theorem variational_point {C : Set X} (hc : IsClosed C) (hn : C.Nonempty) (g : X
     ∃ v ∈ C, ∀ w ∈ C, ‖v - g‖ ≤ ‖w - g‖ + (1 / 2 : ℝ) * ‖w - v‖ := by
   let : CompleteSpace C := hc.completeSpace_coe
   obtain ⟨x, hx⟩ := hn
-  obtain ⟨v, hv⟩ := variational_metric (fun y : C => 2 * ‖(y : X) - g‖)
+  obtain ⟨v, _, hv⟩ := variational_metric (fun y : C => 2 * ‖(y : X) - g‖)
     (by fun_prop) (fun _ => by positivity) ⟨x, hx⟩
   refine ⟨v, v.property, fun w hw => ?_⟩
   have h : 2 * ‖(v : X) - g‖ ≤ 2 * ‖w - g‖ + dist w (v : X) := hv ⟨w, hw⟩
   rw [dist_eq_norm] at h
   linarith
+
+/-- Descent from a specified initial point, with arbitrary slope. -/
+theorem descend {C : Set X} (hc : IsClosed C) (J : X → ℝ) (hJ : Continuous J)
+    (hn : ∀ y, 0 ≤ J y) {u : X} (hu : u ∈ C) {c : ℝ} (hp : 0 < c) :
+    ∃ v ∈ C, J v + c * ‖v-u‖ ≤ J u ∧ ∀ w ∈ C, J v ≤ J w + c * ‖w-v‖ := by
+  let : CompleteSpace C := hc.completeSpace_coe
+  obtain ⟨v,hv,hm⟩ := variational_metric (fun y : C => J y / c)
+    ((hJ.comp continuous_subtypeVal).div_const c)
+    (fun y => div_nonneg (hn y) hp.le) ⟨u, hu⟩
+  refine ⟨v, v.property, ?_, fun w hw => ?_⟩
+  · change J v / c + dist (v : X) u ≤ J u / c at hv
+    rw [dist_eq_norm] at hv
+    field_simp at hv
+    linarith
+  · have h : J v / c ≤ J w / c + dist w (v : X) := hm ⟨w,hw⟩
+    rw [dist_eq_norm] at h
+    field_simp at h
+    linarith
 
 end Esterle

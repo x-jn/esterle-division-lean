@@ -1,9 +1,9 @@
 source	statement	declaration	module	coverage
-Theorem 1.1	Esterle existence	EsterleRegistry.esterle_division	Solution	Comparator
-Theorem 1.1	Prescribed exclusion and division	EsterleRegistry.division_avoiding	Solution	Comparator
-Theorem 1.2	Forward shift alone	EsterleRegistry.forward_avoidance	Solution	Comparator
+Theorem 1.3	Esterle existence	EsterleRegistry.esterle_division	Solution	Comparator
+Theorem 1.3	Prescribed exclusion and division	EsterleRegistry.division_avoiding	Solution	Comparator
+Theorem 1.4	Forward shift alone	EsterleRegistry.forward_avoidance	Solution	Comparator
 Proposition 2.2	Normalized estimate	EsterleRegistry.quantitative_separation	Solution	Comparator
-Lemma 2.1	Metric principle for distance	Esterle.variational_point	Esterle.Variational	proved
+Lemma 2.1	Metric descent after scaling by the slope	Esterle.variational_metric	Esterle.Variational	proved
 Section 2	Closedness by approximation of zeros	Esterle.Forward.normalized_closed	Esterle.Extremal	proved
 Section 2	Admissible polynomial direction	Esterle.Forward.orbit_tangent	Esterle.Tangent	proved
 Proposition 2.2	Exclusion consequence	Esterle.Forward.excludes_normalized_zero	Esterle.Extremal	proved
@@ -11,7 +11,18 @@ Lemma 3.1	One belongs to the space	Esterle.Model.exists_one	Esterle.Coefficients
 Lemma 3.1	Scalar coefficient expansion	Esterle.Model.coeff_hasSum	Esterle.Coefficients	proved under admissibility
 Lemma 3.1	Quotient including derivative	Esterle.Model.DQ_quotient	Esterle.Difference	proved under admissibility
 Lemma 3.1	Comparison of spectral conventions	-	-	paper only
-Theorem 1.1	Division in every zero-free orbit	Esterle.Model.division_orbitClosure	Esterle.Cyclic	proved
-Theorem 1.1	Normalized noncyclic generator	Esterle.Model.exists_zeroFree_noncyclic	Esterle.Extremal	proved
-Section 4	Nested subspaces and weighted coefficient spaces	-	-	paper only
+Theorem 1.3	Division in every zero-free orbit	Esterle.Model.division_orbitClosure	Esterle.Cyclic	proved
+Theorem 1.3	Normalized noncyclic generator	Esterle.Model.exists_zeroFree_noncyclic	Esterle.Extremal	proved
+Section 7	Nested subspaces and weighted coefficient spaces	-	-	paper only
+Theorem 1.1	Cantor antichain with simultaneous compact estimates	EsterleRegistry.cantor_division	Solution	Comparator
+Theorem 1.2	Strict chain with zero intersection	EsterleRegistry.vanishing_chain	Solution	Comparator
+Lemma 4.1	Bounded multiplier action	Esterle.Model.dom_of_comm	Esterle.Commutant	proved
+Lemma 4.1	Division in the commutant orbit	Esterle.Model.commOrbit_division	Esterle.Commutant	proved
+Lemma 4.2	Convex selection	Esterle.Model.select_orbit	Esterle.Objective	proved
+Proposition 5.1	One evaluation	Esterle.Model.small_single	Esterle.Small	proved
+Proposition 5.1	Compact testing	Esterle.Model.compact_net	Esterle.Sampling	proved
+Proposition 5.1	Uniform orbit	Esterle.Model.uniform_orbit	Esterle.Uniform	proved
+Section 6	Relative interior case	Esterle.Model.interior_antichain	Esterle.Interior	proved
+Lemma 6.1	Projected penalty split	Esterle.Model.boundary_split	Esterle.Splitting	proved
+Section 6	Cantor family of limits	Esterle.cantor_orbits	Esterle.Cantor	proved
 Example	Wiener algebra instance	Esterle.Wiener.hasSolution	Esterle.Example	proved
