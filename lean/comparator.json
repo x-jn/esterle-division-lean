@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EsterleRegistry.esterle_division",
+    "EsterleRegistry.division_avoiding",
+    "EsterleRegistry.forward_avoidance",
+    "EsterleRegistry.quantitative_separation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

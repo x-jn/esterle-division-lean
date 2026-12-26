@@ -1,0 +1,17 @@
+source	statement	declaration	module	coverage
+Theorem 1.1	Esterle existence	EsterleRegistry.esterle_division	Solution	Comparator
+Theorem 1.1	Prescribed exclusion and division	EsterleRegistry.division_avoiding	Solution	Comparator
+Theorem 1.2	Forward shift alone	EsterleRegistry.forward_avoidance	Solution	Comparator
+Proposition 2.2	Normalized estimate	EsterleRegistry.quantitative_separation	Solution	Comparator
+Lemma 2.1	Metric principle for distance	Esterle.variational_point	Esterle.Variational	proved
+Section 2	Closedness by approximation of zeros	Esterle.Forward.normalized_closed	Esterle.Extremal	proved
+Section 2	Admissible polynomial direction	Esterle.Forward.orbit_tangent	Esterle.Tangent	proved
+Proposition 2.2	Exclusion consequence	Esterle.Forward.excludes_normalized_zero	Esterle.Extremal	proved
+Lemma 3.1	One belongs to the space	Esterle.Model.exists_one	Esterle.Coefficients	proved under admissibility
+Lemma 3.1	Scalar coefficient expansion	Esterle.Model.coeff_hasSum	Esterle.Coefficients	proved under admissibility
+Lemma 3.1	Quotient including derivative	Esterle.Model.DQ_quotient	Esterle.Difference	proved under admissibility
+Lemma 3.1	Comparison of spectral conventions	-	-	paper only
+Theorem 1.1	Division in every zero-free orbit	Esterle.Model.division_orbitClosure	Esterle.Cyclic	proved
+Theorem 1.1	Normalized noncyclic generator	Esterle.Model.exists_zeroFree_noncyclic	Esterle.Extremal	proved
+Section 4	Nested subspaces and weighted coefficient spaces	-	-	paper only
+Example	Wiener algebra instance	Esterle.Wiener.hasSolution	Esterle.Example	proved
